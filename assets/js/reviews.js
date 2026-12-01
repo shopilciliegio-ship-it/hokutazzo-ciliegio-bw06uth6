@@ -74,7 +74,7 @@
         Object.keys(pt).forEach(function (k) {
           if (pt[k] && pt[k].punteggio) parts.push(String(pt[k].punteggio).replace('.', en ? '.' : ',') + (en ? ' on ' : ' su ') + k);
         });
-        if (sc && parts.length) { sc.textContent = '★ ' + parts.join('  ·  '); sc.hidden = false; }
+        if (sc && parts.length) { sc.textContent = parts.join('  ·  '); sc.hidden = false; }
       })
       .catch(function () { /* restano le citazioni fisse */ });
   }

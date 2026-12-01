@@ -2,6 +2,23 @@
 (function () {
   'use strict';
 
+  // Barra fissa delle sezioni (pagina Visite e Tour): compare quando le tre porte escono dallo schermo
+  var subnav = document.querySelector('.subnav');
+  if (subnav) {
+    var hub = document.querySelector('.hub');
+    var links = [].slice.call(subnav.querySelectorAll('a[href^="#"]:not(.subnav-cta)'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    var onSub = function () {
+      var after = hub ? hub.getBoundingClientRect().bottom < 90 : window.scrollY > 400;
+      subnav.classList.toggle('on', after);
+      var cur = -1;
+      secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 160) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle('cur', i === cur); });
+    };
+    onSub();
+    window.addEventListener('scroll', onSub, { passive: true });
+  }
+
   // Header: trasparente sulla foto, bianco dopo lo scroll
   var header = document.getElementById('header');
   function onScroll() {

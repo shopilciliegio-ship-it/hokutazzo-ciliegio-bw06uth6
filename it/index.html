@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hokutazzo-ciliegio-bw06uth6/assets/css/style.css?v=c9effa86">
+<link rel="stylesheet" href="/hokutazzo-ciliegio-bw06uth6/assets/css/style.css?v=51e9010c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,13 +86,27 @@
   </div></div>
 </section>
 
+<!-- ============ MENÙ DI OGGI (pranzo e cena, dai JPG del Ciliegio-Menu; resta nascosto se non si caricano) ============ -->
+<section class="today" data-today hidden aria-labelledby="h-today">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Oggi a tavola</p>
+      <h2 id="h-today">Cosa si mangia oggi</h2>
+      <p data-today-date></p>
+      <hr class="rule">
+    </div>
+    <div class="menu-stage" data-today-stage></div>
+    <p class="today-more"><a class="btn btn-primary btn-sm" href="/hokutazzo-ciliegio-bw06uth6/it/menu-del-ristorante/">Tutti i menù della settimana</a></p>
+  </div>
+</section>
+
 <!-- ============ ULTIMO POST FACEBOOK (letto da ultimo-post.json, scritto dal CSM; resta nascosto se non c'è) ============ -->
 <section class="lp section--cream" data-lastpost hidden aria-labelledby="h-lp">
   <div class="lp-grid">
     <a class="lp-img" href="https://www.facebook.com/ilciliegiodimonteriggioni" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"></a>
     <div class="lp-txt">
       <p class="eyebrow">Dalla nostra pagina Facebook</p>
-      <h2 id="h-lp">L’ultima dal Ciliegio</h2>
+      <h2 id="h-lp">L’ultima dai social</h2>
       <p class="lp-date"></p>
       <p class="lp-body"></p>
       <p><a class="btn btn-primary lp-link" href="https://www.facebook.com/ilciliegiodimonteriggioni" target="_blank" rel="noopener">Leggi su Facebook</a></p>
@@ -107,7 +121,7 @@
     <div class="hb-txt">
       <p class="eyebrow">Dal 1952, la nostra famiglia</p>
       <h2 id="h-storia">Dal Veneto ai Colli Senesi</h2>
-      <p>Nei primi anni ’50 il nostro patriarca Mario lasciò il Veneto e portò in Toscana la sua cultura del vino. Oggi siamo ancora qui, tutta la famiglia: dai campi alla cantina, dalla cucina al commerciale.</p>
+      <p>Il nostro patriarca Mario ha lasciato il Veneto ed ha portato in Toscana la sua cultura del vino. Oggi siamo ancora qui, tutta la famiglia: dai campi alla cantina, dalla cucina al commerciale.</p>
       <p><a class="btn btn-primary" href="/hokutazzo-ciliegio-bw06uth6/it/azienda-agricola/">La nostra storia</a></p>
     </div>
   </div>
@@ -120,7 +134,7 @@
     <div class="hb-txt">
       <p class="eyebrow">Visite e Tour</p>
       <h2 id="h-visite">Dalla vigna al bicchiere</h2>
-      <p>Una visita guidata ai vigneti e alla cantina, poi si assaggiano vini, salumi, formaggi e piatti tipici toscani. Per gruppi, scuole e famiglie, con la fattoria didattica.</p>
+      <p>Una visita guidata ai vigneti e alla cantina, poi si assaggiano vini, salumi, formaggi e piatti tipici toscani. Per gruppi, famiglie e appassionati enoturisti. Per le scuole, c’è la fattoria didattica.</p>
       <p><a class="btn btn-primary" href="/hokutazzo-ciliegio-bw06uth6/it/visite-degustazioni/">Scopri visite e tour</a></p>
     </div>
   </div>
@@ -129,14 +143,14 @@
 <!-- ============ 3. RISTORANTE ============ -->
 <section class="hb hb--rev" aria-labelledby="h-resto">
   <div class="hb-grid">
-    <div class="hb-img" role="img" aria-label="Tagliata di manzo alla griglia" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/home-ristorante.jpg')"></div>
+    <div class="hb-img" role="img" aria-label="Buffet con salumi, formaggi, crostini e verdure sott’olio" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/home-ristorante.jpg')"></div>
     <div class="hb-txt">
       <p class="eyebrow">Pranzo, Cena ed Eventi</p>
       <h2 id="h-resto">Una tavola a KM ZERO</h2>
       <p>Cucina toscana con tutti i prodotti della fattoria. Il menù è fisso o alla carta. Il locale si presta a feste e cerimonie, con spazio per oltre duecento persone.</p>
       <div class="diet">
         <p class="diet-t">Una tavola per tutti</p>
-        <p>Gestiamo con attenzione menù per <b>celiaci</b>, <b>vegetariani</b> e <b>molte intolleranze alimentari</b>. Dillo quando prenoti: al resto pensiamo noi.</p>
+        <p>Gestiamo con attenzione menù per <b>celiaci</b>, <b>vegetariani</b> e <b>molte intolleranze alimentari</b>.<br>Dillo quando prenoti: al resto pensiamo noi.</p>
       </div>
       <p><a class="btn btn-primary" href="/hokutazzo-ciliegio-bw06uth6/it/ristorante/">Il ristorante</a></p>
     </div>
@@ -258,15 +272,17 @@
   </div>
 </footer>
 
-<nav class="mbar" aria-label="Azioni rapide">
+<nav class="mbar mbar5" aria-label="Azioni rapide">
   <a href="tel:+390577309055"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Chiama</a>
   <a href="https://wa.me/393291767348"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+  <a href="/hokutazzo-ciliegio-bw06uth6/it/menu-del-ristorante/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Menù</a>
   <a href="/hokutazzo-ciliegio-bw06uth6/it/shop/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Shop</a>
   <a class="main" href="/hokutazzo-ciliegio-bw06uth6/it/ristorante/#prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Prenota</a>
 </nav>
 
-<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/main.js?v=8ef9ff71"></script>
-<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/reviews.js?v=4dd33177" defer></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/main.js?v=10d81733"></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/reviews.js?v=0bb59108" defer></script>
 <script src="/hokutazzo-ciliegio-bw06uth6/assets/js/lastpost.js?v=272de49d" defer></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-today.js?v=13114aca" defer></script>
 </body>
 </html>
