@@ -9,7 +9,8 @@
     var links = [].slice.call(subnav.querySelectorAll('a[href^="#"]:not(.subnav-cta)'));
     var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
     var onSub = function () {
-      var after = subnav.hasAttribute('data-always') || (hub ? hub.getBoundingClientRect().bottom < 90 : window.scrollY > 400);
+      var from = subnav.getAttribute('data-from') && document.querySelector(subnav.getAttribute('data-from'));
+      var after = from ? from.getBoundingClientRect().top < 200 : (hub ? hub.getBoundingClientRect().bottom < 90 : window.scrollY > 400);
       subnav.classList.toggle('on', after);
       var cur = -1;
       secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < 160) cur = i; });
