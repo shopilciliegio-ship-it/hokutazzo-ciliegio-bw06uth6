@@ -58,14 +58,48 @@
   </div></div>
 </section>
 
-<nav class="subnav" aria-label="Page sections">
+<nav class="subnav" data-always aria-label="Page sections">
   <div class="wrap subnav-in">
+    <a href="#cucina">Formula</a>
     <a href="#menu">Menu</a>
-    <a href="#cucina">The kitchen</a>
+    <a href="#componi">Build</a>
     <a href="#cerimonie">Events</a>
     <a class="subnav-cta" href="#prenota">Book</a>
   </div>
 </nav>
+
+<section class="section" id="cucina" aria-labelledby="h-formula">
+  <div class="wrap two-col center">
+    <div>
+      <p class="eyebrow">The formula</p>
+      <h2 id="h-formula">Simple and captivating</h2>
+      <p class="pull">The first group to book decides that day’s menu, and whoever arrives later eats what the first has chosen.</p>
+      <p><b>Simple</b>, because it lets us take better care of each course: in the kitchen we concentrate on a few dishes. It also keeps costs down, which would otherwise end up on our guests’ bill.</p>
+      <p><b>Captivating</b>, because many people enjoy coming to us without knowing what they will eat at lunch or dinner, perhaps delighted by the sight of a succulent, unexpected Florentine steak.</p>
+    </div>
+    <div class="photo" role="img" aria-label="Florentine steak on the grill" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-2.jpg')"></div>
+  </div>
+</section>
+
+<section class="section section--cream" aria-labelledby="h-casa">
+  <div class="wrap">
+    <div class="two-col center">
+      <div>
+        <p class="eyebrow">Our table</p>
+        <h2 id="h-casa">A place where everyone is on first-name terms</h2>
+        <p>A new building in full old style, warm and welcoming, where after a few minutes everyone ends up chatting with people they have never met. The service is family-run.</p>
+        <p>The menus are built from a long list of our own products, almost all sourced directly at the farm or from neighbouring producers: an added value that brings back flavours we were losing sight of. Everything is accompanied by wines of our own production.</p>
+      </div>
+      <div class="photo" role="img" aria-label="Sala del ristorante" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-2.jpg')"></div>
+    </div>
+    <div class="photo-row four">
+      <div class="photo" role="img" aria-label="Restaurant hall" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-5.jpg')"></div>
+      <div class="photo" role="img" aria-label="Set table" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-6.jpg')"></div>
+      <div class="photo" role="img" aria-label="Tuscan starter and wines" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-5.jpg')"></div>
+      <div class="photo" role="img" aria-label="Cheeses and jam" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-7.jpg')"></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ PAGINA PONTE: introduzione + tre porte (v0.5, 24/11/26) ============ -->
 <section class="section hub" aria-labelledby="h-hub">
@@ -99,55 +133,61 @@
   </div>
 </section>
 
-<section class="section" id="menu" aria-labelledby="h-menu">
+<!-- ============ MENU: settimana + speciali, nella stessa pagina (7/12/26) ============ -->
+<div id="menu">
+<section class="section" id="special" aria-labelledby="h-special">
+  <div class="wrap" id="sec-special">
+    <div class="section-head">
+      <p class="eyebrow">Holidays and events</p>
+      <h2 id="h-special">Special menus</h2>
+      <hr class="rule">
+      <p>On holidays the menu is fixed and booked in advance.</p>
+    </div>
+    <div class="sp-grid" id="menu-special"></div>
+  </div>
+</section>
+
+<section class="section section--cream" id="week" aria-labelledby="h-week">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">The menu</p>
-      <h2 id="h-menu">What is on the table this week</h2>
+      <p class="eyebrow">A different menu every day</p>
+      <h2 id="h-week">This week's menu</h2>
       <hr class="rule">
     </div>
-    <div class="menu-box">
-      <p><b>Weekly menu</b>: lunch and dinner, Monday to Sunday.</p>
-      <p><a class="btn btn-primary btn-sm" href="/hokutazzo-ciliegio-bw06uth6/en/restaurant-menus/">See this week's menus</a> <a class="btn btn-ghost btn-sm" href="/hokutazzo-ciliegio-bw06uth6/en/restaurant-menus/#special">Special menus</a></p>
+    <div class="menu-app" id="menu-app">
+      <div id="menu-week"></div>
+      <noscript><p class="note" style="text-align:center">JavaScript is needed to see the menus. Call +39 0577 309055 or write on WhatsApp +39 329 1767348.</p></noscript>
     </div>
-    <div class="menu-box" id="componi" style="margin-top:24px">
-      <p><b>Build your menu</b>, for private parties: choose starters, first and main courses and dessert, the price is calculated for you and you send us the request by WhatsApp or email.</p>
-      <p><a class="btn btn-primary btn-sm" href="/hokutazzo-ciliegio-bw06uth6/en/build-your-menu/">Build your menu</a></p>
-    </div>
-    <p class="note" style="text-align:center;margin-top:18px">TODO Luca: opening hours, closing days and fixed-menu price, only if confirmed.</p>
+    <p class="note" style="text-align:center;margin-top:26px">Here the first to book chooses the menu: whoever comes later eats what the first group has chosen. If a day is full or we are closed, it is shown on the menu.</p>
+    <!-- TODO Luca: opening hours, closing days and fixed-menu price, only if confirmed. -->
   </div>
 </section>
+</div>
+<!-- TODO Luca: opening hours, closing days and fixed-menu price, only if confirmed. -->
 
-<section class="section" id="cucina" aria-labelledby="h-formula">
-  <div class="wrap two-col center">
-    <div>
-      <p class="eyebrow">The formula</p>
-      <h2 id="h-formula">Simple and captivating</h2>
-      <p class="pull">The first group to book decides that day’s menu, and whoever arrives later eats what the first has chosen.</p>
-      <p><b>Simple</b>, because it lets us take better care of each course: in the kitchen we concentrate on a few dishes. It also keeps costs down, which would otherwise end up on our guests’ bill.</p>
-      <p><b>Captivating</b>, because many people enjoy coming to us without knowing what they will eat at lunch or dinner, perhaps delighted by the sight of a succulent, unexpected Florentine steak.</p>
-    </div>
-    <div class="photo" role="img" aria-label="Florentine steak on the grill" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-2.jpg')"></div>
-  </div>
-</section>
-
-<section class="section section--cream" aria-labelledby="h-casa">
+<section class="section" id="componi" aria-labelledby="h-mb">
   <div class="wrap">
-    <div class="two-col center">
-      <div>
-        <p class="eyebrow">Our table</p>
-        <h2 id="h-casa">A place where everyone is on first-name terms</h2>
-        <p>A new building in full old style, warm and welcoming, where after a few minutes everyone ends up chatting with people they have never met. The service is family-run.</p>
-        <p>The menus are built from a long list of our own products, almost all sourced directly at the farm or from neighbouring producers: an added value that brings back flavours we were losing sight of. Everything is accompanied by wines of our own production.</p>
-      </div>
-      <div class="photo" role="img" aria-label="Sala del ristorante" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-2.jpg')"></div>
+    <div class="section-head">
+      <p class="eyebrow">A menu made to measure</p>
+      <h2 id="h-mb">An indicative menu, designed with you</h2>
+      <p>The dishes are the seasonal ones we are serving these months. The price is indicative: we confirm it after your request. For organised groups and coaches see the <a href="/hokutazzo-ciliegio-bw06uth6/en/visits-tastings/#pacchetti">visit and tasting packages</a>.</p>
+      <hr class="rule">
     </div>
-    <div class="photo-row four">
-      <div class="photo" role="img" aria-label="Restaurant hall" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-5.jpg')"></div>
-      <div class="photo" role="img" aria-label="Set table" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-home-6.jpg')"></div>
-      <div class="photo" role="img" aria-label="Tuscan starter and wines" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-5.jpg')"></div>
-      <div class="photo" role="img" aria-label="Cheeses and jam" style="background-image:url('/hokutazzo-ciliegio-bw06uth6/assets/img/ristorante-7.jpg')"></div>
+    <div class="mb" id="mb" data-lang="en">
+      <noscript><p>JavaScript is needed to build the menu. Write to us on <a href="https://wa.me/393291767348">WhatsApp</a> or call <a href="tel:+390577309055">0577 309055</a>.</p></noscript>
     </div>
+    <div class="mb-incl">
+      <h3>The price includes</h3>
+      <ul>
+        <li>Aperitif with sweet or dry sparkling wine and nibbles</li>
+        <li>The whole menu you chose</li>
+        <li>Water, wine and coffee</li>
+        <li>A round of after-coffee spirits</li>
+        <li>Cover charge</li>
+      </ul>
+      <p>Depending on the period we may ask for a deposit: we tell you when we confirm the date.</p>
+    </div>
+    <p class="todo-inline">TODO Luca: deposit amount and cancellation terms, to be written only once defined.</p>
   </div>
 </section>
 
@@ -218,11 +258,18 @@
       <a class="btn btn-primary" href="tel:+390577309055">Call 0577 309055</a>
       <a class="btn btn-ghost" href="https://wa.me/393291767348">WhatsApp</a>
       <a class="btn btn-ghost" href="mailto:agriturismo@ilciliegio.com?subject=Table%20booking">Send an email</a>
-          <a class="btn btn-ghost" href="/hokutazzo-ciliegio-bw06uth6/en/build-your-menu/">Build your menu</a>
+          <a class="btn btn-ghost" href="#componi">Build your menu</a>
     </div>
     <!-- TODO: online booking -->
   </div>
 </section>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Menu">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <button type="button" class="p" aria-label="Previous">&#8249;</button>
+  <img src="" alt="">
+  <button type="button" class="n" aria-label="Next">&#8250;</button>
+</div>
 
 </main>
 
@@ -255,7 +302,6 @@
         <ul>
           <li><a href="/hokutazzo-ciliegio-bw06uth6/en/our-story/">Our story</a></li>
           <li><a href="/hokutazzo-ciliegio-bw06uth6/en/restaurant/">Restaurant</a></li>
-          <li><a href="/hokutazzo-ciliegio-bw06uth6/en/restaurant-menus/">Restaurant menus</a></li>
           <li><a href="/hokutazzo-ciliegio-bw06uth6/en/shop/">Shop</a></li>
           <li><a href="/hokutazzo-ciliegio-bw06uth6/en/gallery/">Gallery</a></li>
           <li><a href="/hokutazzo-ciliegio-bw06uth6/en/link/">Useful links</a></li>
@@ -271,12 +317,14 @@
 <nav class="mbar mbar5" aria-label="Quick actions">
   <a href="tel:+390577309055"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Call</a>
   <a href="https://wa.me/393291767348"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
-  <a href="/hokutazzo-ciliegio-bw06uth6/en/restaurant-menus/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Menu</a>
+  <a href="/hokutazzo-ciliegio-bw06uth6/en/restaurant/#menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg>Menu</a>
   <a href="/hokutazzo-ciliegio-bw06uth6/en/shop/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg>Shop</a>
   <a class="main" href="/hokutazzo-ciliegio-bw06uth6/en/restaurant/#prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Book</a>
 </nav>
 
-<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/main.js?v=10d81733"></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/main.js?v=9d76759f"></script>
 <script src="/hokutazzo-ciliegio-bw06uth6/assets/js/reviews.js?v=0bb59108" defer></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-page.js?v=be245413" defer></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-builder.js?v=598b556f" defer></script>
 </body>
 </html>
