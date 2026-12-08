@@ -14,9 +14,9 @@
       pick: 'Scegli un menù di partenza…', inside: 'Cosa trovi', pp: 'a persona',
       hint2: 'Cambia i piatti che preferisci: il prezzo si aggiorna da solo.',
       flex: 'Questa è una base di partenza: i piatti si possono cambiare, aggiungere o togliere parlandone direttamente con noi. Qui vedi tutti i nostri piatti: quelli fuori stagione li adattiamo insieme a te con la cucina. Se vorresti un piatto che qui non trovi (per esempio un risotto diverso da quelli in elenco), scrivilo nel riquadro qui sotto e lo valutiamo insieme.',
-      addK: { antipasto: 'Aggiungi un altro piatto', primo: 'Aggiungi un altro primo', secondo: 'Aggiungi un altro secondo', contorno: 'Aggiungi un altro contorno' }, mixedH: 'Gli antipasti misti (Antipasto del Ciliegio, Antipasto misto toscano, Gran tagliere) vanno da soli. Da 1 a 6 piatti il prezzo è lo stesso.',
+      addK: { antipasto: 'Aggiungi un altro piatto', primo: 'Aggiungi un altro primo', secondo: 'Aggiungi un altro secondo', contorno: 'Aggiungi un altro contorno' },
       wish: 'Altri piatti o modifiche che vorresti (facoltativo)', add: 'Aggiungi un altro piatto', rem: 'Togli', bring: 'Lo porta il cliente', bringP: 'Lo porta il cliente (− € 3 a persona)', dolceH: 'Un solo dolce. Se lo portate voi il prezzo scende di € 3 a persona.',
-      ok2: 'Ok, il menù va bene', back: 'Cambia menù di partenza',
+      ok2: 'Inviaci la bozza del tuo menù: ne parliamo insieme e ti confermiamo la spesa', barNote: 'Prezzo indicativo, da confermare assieme alla cucina del ristorante', back: 'Cambia menù di partenza',
       tot: 'Totale indicativo', pers: 'persone', persSing: 'persona',
       note: 'Prezzo indicativo: lo confermiamo noi dopo la tua richiesta.',
       date: 'Data', serv: 'Servizio', lunch: 'Pranzo', dinner: 'Cena', people: 'Quante persone', name: 'Nome e cognome',
@@ -24,7 +24,7 @@
       wa: 'Invia su WhatsApp', mail: 'Invia per email', yours: 'Il tuo menù',
       err: 'Mancano alcuni dati: ', errF: { date: 'data', people: 'numero di persone', name: 'nome', contact: 'telefono o email' },
       loadErr: 'Non riusciamo a caricare i piatti in questo momento. Scrivici su WhatsApp o chiamaci: ti prepariamo noi il menù.',
-      msgHead: 'Richiesta menù dal sito', menuL: 'Menù', waNum: '393291767348', subj: 'Richiesta menù dal sito'
+      msgHead: 'Bozza del menù inviata dal sito', menuL: 'Menù', waNum: '393291767348', subj: 'Bozza menù'
     },
     en: {
       port: { antipasto: 'Starter', primo: 'First course', secondo: 'Main course', contorno: 'Side dish', dolce: 'Dessert' },
@@ -32,9 +32,9 @@
       pick: 'Choose a starting menu…', inside: 'What you get', pp: 'per person',
       hint2: 'Change the dishes you prefer: the price updates by itself.',
       flex: 'This is a starting point: dishes can be changed, added or removed after talking to us directly. You see all our dishes here: out-of-season ones are adapted together with you and the kitchen. If you would like a dish you cannot find here (for example a different risotto), write it in the box below and we will look at it together.',
-      addK: { antipasto: 'Add another dish', primo: 'Add another first course', secondo: 'Add another main course', contorno: 'Add another side dish' }, mixedH: 'Mixed starters (Antipasto del Ciliegio, Antipasto misto toscano, Gran tagliere) are served on their own. From 1 to 6 dishes the price is the same.',
+      addK: { antipasto: 'Add another dish', primo: 'Add another first course', secondo: 'Add another main course', contorno: 'Add another side dish' },
       wish: 'Other dishes or changes you would like (optional)', add: 'Add another dish', rem: 'Remove', bring: 'Brought by the client', bringP: 'Brought by the client (− € 3 per person)', dolceH: 'One dessert only. If you bring your own the price drops by € 3 per person.',
-      ok2: 'Great, the menu is fine', back: 'Change starting menu',
+      ok2: 'Send us your menu draft: we talk it over together and confirm the cost', barNote: 'Indicative price, to be confirmed together with the restaurant kitchen', back: 'Change starting menu',
       tot: 'Indicative total', pers: 'people', persSing: 'person',
       note: 'Indicative price: we confirm it after your request.',
       date: 'Date', serv: 'Service', lunch: 'Lunch', dinner: 'Dinner', people: 'How many people', name: 'Full name',
@@ -42,7 +42,7 @@
       wa: 'Send on WhatsApp', mail: 'Send by email', yours: 'Your menu',
       err: 'Some details are missing: ', errF: { date: 'date', people: 'number of people', name: 'name', contact: 'phone or email' },
       loadErr: 'We cannot load the dishes right now. Write to us on WhatsApp or call: we will prepare the menu for you.',
-      msgHead: 'Menu request from the website', menuL: 'Menu', waNum: '393291767348', subj: 'Menu request from the website'
+      msgHead: 'Menu draft sent from the website', menuL: 'Menu', waNum: '393291767348', subj: 'Menu draft'
     }
   }[L];
   var ORDER = ['antipasto', 'primo', 'secondo', 'contorno', 'dolce'];
@@ -117,7 +117,7 @@
     var wt = document.createElement('textarea'); wt.id = 'mb-wish'; wt.rows = 3; f.wish = wt; wf.appendChild(wl); wf.appendChild(wt); b2.appendChild(wf);
     bar = el('div', 'mb-bar'); b2.appendChild(bar);
     var act = el('div', 'mb-act');
-    var ok = el('button', 'btn btn-primary', T.ok2 + ' →'); ok.type = 'button';
+    var ok = el('button', 'btn btn-primary mb-ok', T.ok2); ok.type = 'button';
     ok.onclick = function () { drawRecap(); var first = steps[2].hidden; steps[2].hidden = false; if (first) reveal(2); else steps[2].scrollIntoView({ behavior: 'smooth' }); };
     act.appendChild(ok); b2.appendChild(act);
   }
@@ -129,7 +129,6 @@
       var slots = sel.piatti[k] || [], grp = el('div', 'mb-dish');
       grp.appendChild(el('span', 'mb-dl', T.port[k]));
       if (k === 'dolce') grp.appendChild(el('small', 'mb-dh', T.dolceH));
-      if (k === 'antipasto') grp.appendChild(el('small', 'mb-dh', T.mixedH));
       slots.forEach(function (cur, i) {
         var line = el('div', 'mb-line');
         var s = document.createElement('select'); s.className = 'mb-select'; s.id = 'mb-' + k + '-' + i;
@@ -167,6 +166,7 @@
     bar.innerHTML = '';
     bar.appendChild(el('span', 'mb-bp', eur(perPerson())));
     bar.appendChild(el('span', 'mb-bl', T.pp));
+    bar.appendChild(el('span', 'mb-bn', T.barNote));
   }
 
   /* ---------- passo 3: quando e quanti + invio ---------- */
@@ -227,6 +227,10 @@
     if (f.notes.value.trim()) lines.push('', T.notes + ': ' + f.notes.value.trim());
     return lines.join('\n');
   }
+  function subject() {
+    var d = f.date.value.split('-');
+    return T.subj + ' ' + d[2] + '/' + d[1] + '/' + d[0] + ' ' + (f.serv.value === 'cena' ? T.dinner : T.lunch).toLowerCase();
+  }
   function missing() {
     var m = [];
     if (!f.date.value) m.push(T.errF.date);
@@ -241,7 +245,7 @@
     elErr.hidden = true;
     var txt = message();
     if (kind === 'wa') window.open('https://wa.me/' + T.waNum + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-    else window.location.href = 'mailto:agriturismo@ilciliegio.com?subject=' + encodeURIComponent(T.subj) + '&body=' + encodeURIComponent(txt);
+    else window.location.href = 'mailto:agriturismo@ilciliegio.com?subject=' + encodeURIComponent(subject()) + '&body=' + encodeURIComponent(txt);
   }
 
   function build() {
