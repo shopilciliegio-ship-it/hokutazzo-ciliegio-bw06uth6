@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/hokutazzo-ciliegio-bw06uth6/assets/css/style.css?v=0bc47eab">
+<link rel="stylesheet" href="/hokutazzo-ciliegio-bw06uth6/assets/css/style.css?v=98e838c9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,18 +87,22 @@
 </section>
 
 <!-- ============ MENÙ DI OGGI (pranzo e cena, dai JPG del Ciliegio-Menu; resta nascosto se non si caricano) ============ -->
-<section class="today" data-today hidden aria-labelledby="h-today">
+<section class="wkhome" id="settimana" aria-labelledby="h-today">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Oggi a tavola</p>
       <h2 id="h-today">Cosa si mangia oggi?</h2>
-      <p data-today-date></p>
       <hr class="rule">
     </div>
-    <div class="menu-stage" data-today-stage></div>
-    <p class="today-more"><a class="btn btn-primary btn-sm" href="/hokutazzo-ciliegio-bw06uth6/it/ristorante/#menu">Tutti i menù della settimana</a></p>
+    <div class="menu-app" id="menu-app"><div id="menu-week"></div></div>
   </div>
 </section>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Menù">
+  <button type="button" class="x" aria-label="Chiudi">&times;</button>
+  <button type="button" class="p" aria-label="Precedente">&#8249;</button>
+  <img src="" alt="">
+  <button type="button" class="n" aria-label="Successivo">&#8250;</button>
+</div>
 
 <!-- ============ ULTIMO POST FACEBOOK (letto da ultimo-post.json, scritto dal CSM; resta nascosto se non c'è) ============ -->
 <section class="lp section--cream" data-lastpost hidden aria-labelledby="h-lp">
@@ -282,6 +286,6 @@
 <script src="/hokutazzo-ciliegio-bw06uth6/assets/js/main.js?v=1d5fa360"></script>
 <script src="/hokutazzo-ciliegio-bw06uth6/assets/js/reviews.js?v=0bb59108" defer></script>
 <script src="/hokutazzo-ciliegio-bw06uth6/assets/js/lastpost.js?v=272de49d" defer></script>
-<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-today.js?v=13114aca" defer></script>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-page.js?v=2520eabe" defer></script>
 </body>
 </html>

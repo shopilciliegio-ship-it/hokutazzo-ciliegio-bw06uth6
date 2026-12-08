@@ -55,6 +55,30 @@
   footer{text-align:center;margin-top:40px;font-size:.88rem;color:var(--muted)}
   footer a{color:var(--gold-btn);text-decoration:none}
   footer b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+  .wk{margin-top:4px}
+  .week-title{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 12px}
+  .daybar{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+  .daybar::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;min-width:58px;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 10px 8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .chip b{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .chip span{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;line-height:1}
+  .chip i{font-style:normal;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-btn)}
+  .chip[aria-selected="true"]{background:var(--gold-btn);border-color:var(--gold-btn);color:#fff}
+  .chip[aria-selected="true"] i{color:#fff}
+  .seg{display:flex;margin:12px auto 16px;border:1px solid var(--line)}
+  .seg button{flex:1;font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding:12px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+  .seg button[aria-selected="true"]{background:var(--ink);color:#fff}
+  .menu-stage{display:block}
+  .menu-fig{margin:0}
+  .menu-fig:not(.on),.menu-fig figcaption{display:none}
+  .menu-img{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--cream-2);cursor:zoom-in;line-height:0;aspect-ratio:650/919}
+  .menu-img img{width:100%;height:auto;display:block}
+  .menu-fail{padding:30px 10px;text-align:center;color:var(--muted)}
+  .lightbox{position:fixed;inset:0;background:rgba(15,12,9,.94);z-index:200;display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:88vh;object-fit:contain}
+  .lightbox button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:12px;line-height:1}
+  .lightbox .x{top:10px;right:14px}.lightbox .p{left:10px;top:50%}.lightbox .n{right:10px;top:50%}
   [hidden]{display:none!important}
 </style>
 </head>
@@ -72,8 +96,8 @@
 
   <nav aria-label="Main links">
     <a class="b feste" id="b-feste" href="#feste"><strong>Holiday Menus</strong><span>Christmas and New Year's Eve · See the menus ↓</span></a>
-    <a class="b" href="/hokutazzo-ciliegio-bw06uth6/en/restaurant/#menu"><strong>This week's menus</strong><span>I menù della settimana</span></a>
-    <a class="b main" href="https://www.google.com/maps/reserve/v/dine/c/0OY7ibiDkUw?hl=en-GB"><strong>Book a table</strong><span>Prenota il tavolo</span></a>
+    <a class="b" href="#settimana"><strong>This week's menus</strong><span>I menù della settimana</span></a>
+    <a class="b main" href="https://www.google.com/maps/reserve/v/dine/c/0OY7ibiDkUw?hl=en-GB"><strong>Book a table</strong><span>Pick any day and time · Scegli giorno e ora</span></a>
     <a class="b" href="https://wineclub.sienawine.it/"><strong>Online shop</strong><span>Our wines, delivered to you</span></a>
     <a class="b" href="https://wa.me/393291767348"><strong>WhatsApp</strong><span>Chat with us · Scrivici</span></a>
   </nav>
@@ -93,11 +117,24 @@
     <a class="call" href="tel:+393291767348">Bookings 329 176 7348</a>
   </section>
 
+  <section id="settimana" aria-labelledby="h-sett">
+    <h2 id="h-sett">This week's menus</h2>
+    <hr class="rule">
+    <div id="menu-app" class="wk"><div id="menu-week"></div></div>
+  </section>
+
   <footer>
     <p><a href="https://maps.app.goo.gl/FzSb1t8RsJjGynoo6">Directions · Come arrivare</a></p>
     <p style="margin-top:14px"><b>Azienda Agricola Il Ciliegio</b>Via Uopini 94 · 53035 Monteriggioni (SI)<br><a href="tel:+390577309055">0577 309055</a> · <a href="https://www.ilciliegio.com/en/">ilciliegio.com</a></p>
   </footer>
 </main>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Menù">
+  <button type="button" class="x" aria-label="Close">&times;</button>
+  <button type="button" class="p" aria-label="Previous">&#8249;</button>
+  <img src="" alt="">
+  <button type="button" class="n" aria-label="Next">&#8250;</button>
+</div>
+<script src="/hokutazzo-ciliegio-bw06uth6/assets/js/menu-page.js" defer></script>
 <script>
 (function(){
   var d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2), n=0;

@@ -9,13 +9,13 @@
     it: { days: ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'],
           short: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
           months: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
-          lunch: 'Pranzo', dinner: 'Cena', today: 'Oggi', week: 'Settimana dal', to: 'al',
+          lunch: 'Pranzo', dinner: 'Cena', today: 'Oggi', week: 'Da oggi a domenica', to: '',
           fail: 'Non riusciamo a caricare questo menù. Chiamaci allo 0577 309055 o scrivici su WhatsApp.',
           zoom: 'tocca per ingrandire' },
     en: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
           short: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
           months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-          lunch: 'Lunch', dinner: 'Dinner', today: 'Today', week: 'Week from', to: 'to',
+          lunch: 'Lunch', dinner: 'Dinner', today: 'Today', week: 'From today to Sunday', to: '',
           fail: 'We cannot load this menu right now. Call us on +39 0577 309055 or write on WhatsApp.',
           zoom: 'tap to enlarge' }
   }[lang];
@@ -62,11 +62,12 @@
   if (weekBox) {
     var sel = dow, svc = (now.getHours() >= 16) ? 1 : 0; // dopo le 16 propone la cena
     var chips = el('div', 'daybar'); chips.setAttribute('role', 'tablist');
-    var title = el('p', 'week-title', T.week + ' ' + fmt(dayDate(0)) + ' ' + T.to + ' ' + fmt(dayDate(6)));
+    var title = el('p', 'week-title', (dow < 6 ? T.week + ' ' + fmt(dayDate(6)) : T.days[6] + ' ' + fmt(dayDate(6))));
     var seg = el('div', 'seg'); seg.setAttribute('role', 'tablist');
     var stage = el('div', 'menu-stage');
     var btns = [], sbtns = [];
     T.days.forEach(function (n, i) {
+      if (i < dow) { btns.push(null); return; } // i giorni passati non si mostrano
       var b = el('button', 'chip', '<b>' + T.short[i] + '</b><span>' + dayDate(i).getDate() + '</span>' + (i === dow ? '<i>' + T.today + '</i>' : ''));
       b.type = 'button'; b.setAttribute('role', 'tab');
       b.addEventListener('click', function () { sel = i; draw(); });
@@ -79,8 +80,8 @@
     });
     var first = true;
     function draw() {
-      btns.forEach(function (b, i) { b.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
-      sbtns.forEach(function (b, i) { b.setAttribute('aria-selected', i === svc ? 'true' : 'false'); });
+      btns.forEach(function (b, i) { if (b) b.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+      sbtns.forEach(function (b, i) { if (b) b.setAttribute('aria-selected', i === svc ? 'true' : 'false'); });
       stage.innerHTML = '';
       var list = [imgUrl(sel, 0), imgUrl(sel, 1)];
       [0, 1].forEach(function (s) {

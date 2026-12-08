@@ -688,3 +688,28 @@ main:has(.today:not([hidden])) .homehero-copy{padding-bottom:22px}
 
 /* v0.26 shop: il blocco app (QR) si vede solo sul computer */
 @media (max-width:820px){.desk-only{display:none!important}}
+
+/* v0.27 home: menù della settimana (come nella pagina Link) al posto di "oggi" + bottone */
+.wkhome{background:var(--cream);padding:0 0 8px}
+main:has(.wkhome) .homehero-copy{padding-bottom:22px}
+
+/* v0.28 home: oggi (2 JPG) + sotto la settimana; spazio tra i due blocchi */
+.wkhome{padding:34px 0 8px}
+main:has(.today:not([hidden])) .homehero-copy{padding-bottom:22px}
+
+/* v0.29 home: un solo blocco "oggi + settimana"; su telefono pranzo e cena affiancati, senza selettore */
+.wkhome{padding-top:0}
+.wkhome .menu-stage{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:none}
+.wkhome .menu-fig:not(.on){display:block}
+.wkhome .menu-fig figcaption{display:block}
+@media (max-width:820px){
+  .wkhome .seg{display:none}
+  .wkhome .menu-stage{gap:10px}
+  .wkhome .menu-fig figcaption{font-size:.62rem;margin-bottom:6px}
+}
+
+/* v0.30 home: meno spazio tra la riga e "Da oggi a domenica", più aria sotto i menù */
+.wkhome .section-head{margin-bottom:6px}
+.wkhome .week-title{margin-bottom:8px}
+.wkhome{padding-bottom:52px}
+@media (max-width:820px){.wkhome{padding-bottom:40px}}
